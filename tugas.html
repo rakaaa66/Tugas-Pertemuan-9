@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raka | Front-End Developer & UI Designer</title>
+
+  <!-- Font (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:  { DEFAULT: '#14213D', soft: '#22325A' },  
+            tide: { DEFAULT: '#1F7A8C', dark: '#0F4C5C', light: '#BFE3EA' }, // 
+            sun:  { DEFAULT: '#F2A541', dark: '#D98A1F' },   
+            mist: '#F1F5F6'                                
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'sans-serif'],
+            sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-sans text-ink bg-white antialiased">
+
+  <!--  1. NAVBAR  -->
+  <header class="sticky top-0 z-50 bg-white shadow-sm">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6" aria-label="Navigasi utama">
+
+      <a href="#home"
+         class="font-display text-2xl font-extrabold tracking-tight text-ink rounded
+                hover:text-tide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2">
+        Raka<span class="text-sun">.</span>
+      </a>
+
+      <ul class="hidden items-center gap-8 md:flex">
+        <li><a href="#home"    class="nav-link font-medium text-tide border-b-2 border-tide pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 rounded">Home</a></li>
+        <li><a href="#tentang" class="nav-link font-medium text-ink/80 border-b-2 border-transparent pb-1 transition hover:text-tide hover:border-tide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 rounded">Tentang</a></li>
+        <li><a href="#proyek"  class="nav-link font-medium text-ink/80 border-b-2 border-transparent pb-1 transition hover:text-tide hover:border-tide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 rounded">Proyek</a></li>
+        <li><a href="#kontak"  class="nav-link font-medium text-ink/80 border-b-2 border-transparent pb-1 transition hover:text-tide hover:border-tide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2 rounded">Kontak</a></li>
+      </ul>
+
+      <button id="menu-btn" type="button"
+              class="inline-flex items-center justify-center rounded-md p-2 text-ink transition hover:bg-mist active:bg-tide-light
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide md:hidden"
+              aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu">
+        <svg id="icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-mist bg-white md:hidden">
+      <ul class="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6">
+        <li><a href="#home"    class="mobile-link block rounded-md px-3 py-3 font-medium text-tide hover:bg-mist active:bg-tide-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide">Home</a></li>
+        <li><a href="#tentang" class="mobile-link block rounded-md px-3 py-3 font-medium text-ink/80 hover:bg-mist hover:text-tide active:bg-tide-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide">Tentang</a></li>
+        <li><a href="#proyek"  class="mobile-link block rounded-md px-3 py-3 font-medium text-ink/80 hover:bg-mist hover:text-tide active:bg-tide-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide">Proyek</a></li>
+        <li><a href="#kontak"  class="mobile-link block rounded-md px-3 py-3 font-medium text-ink/80 hover:bg-mist hover:text-tide active:bg-tide-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!--  2. HERO SECTION  -->
+    <section id="home" class="scroll-mt-16 bg-gradient-to-br from-ink via-ink-soft to-tide-dark text-white">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-16 sm:px-6 md:flex-row md:gap-16 md:py-28">
+
+       
+        <div class="md:order-last">
+          <div class="flex h-40 w-40 items-center justify-center rounded-full border-4 border-sun bg-tide font-display text-6xl font-extrabold
+                      shadow-xl shadow-black/30 sm:h-52 sm:w-52 sm:text-7xl md:h-72 md:w-72 md:text-8xl"
+               role="img" aria-label="Placeholder foto profil Raka">
+            R
+          </div>
+        </div>
+
+        <!-- Teks hero -->
+        <div class="text-center md:flex-1 md:text-left">
+          <p class="text-lg text-tide-light">Halo, saya</p>
+          <h1 class="font-display text-6xl font-extrabold leading-none tracking-tight sm:text-7xl lg:text-9xl">
+            Raka Dwi Susilo
+          </h1>
+          <p class="mt-4 text-xl font-medium text-white/90 sm:text-2xl">
+            Back-End Developer | Database Administrator
+          </p>
+
+
+          <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center md:justify-start">
+            <a href="#proyek"
+               class="w-full rounded-lg bg-sun px-7 py-3 text-center font-bold text-ink shadow-md transition
+                      hover:bg-sun-dark hover:-translate-y-0.5 active:translate-y-0 active:scale-95
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:w-auto">
+              Lihat Proyek
+            </a>
+            <a href="#kontak"
+               class="w-full rounded-lg border-2 border-white/80 px-7 py-3 text-center font-bold text-white transition
+                      hover:bg-white hover:text-ink active:scale-95
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:w-auto">
+              Hubungi Saya
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  3. ABOUT SECTION  -->
+    <section id="tentang" class="scroll-mt-16 bg-white py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">Tentang saya</h2>
+
+        <div class="mt-10 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
+          <!-- Kolom kiri: bio singkat -->
+          <div class="max-w-prose space-y-4 text-lg leading-relaxed text-ink/80">
+            <p>
+              Saya mahasiswa Sistem Informasi yang suka akan hal baru.
+              Saya tertarik pada back-end development dan database.
+            </p>
+            <p>
+              Saat ini saya belajar membangun tampilan responsif dengan HTML, CSS, JavaScript, dan Tailwind CSS,
+              lalu berlatih lewat proyek kecil di kampus.
+            </p>
+            <p>
+              Saya ingin terus belajar dan mengerjakan proyek yang bermanfaat bagi pengguna.
+            </p>
+          </div>
+
+          <!-- Kolom kanan: daftar skills (badge/tag) -->
+          <div>
+            <h3 class="font-display text-xl font-semibold">Keahlian</h3>
+            <ul class="mt-4 flex flex-wrap gap-3">
+              <li class="cursor-default rounded-full bg-tide-light px-4 py-2 font-medium text-tide-dark transition hover:bg-tide hover:text-white">HTML</li>
+              <li class="cursor-default rounded-full bg-tide-light px-4 py-2 font-medium text-tide-dark transition hover:bg-tide hover:text-white">CSS</li>
+              <li class="cursor-default rounded-full bg-tide-light px-4 py-2 font-medium text-tide-dark transition hover:bg-tide hover:text-white">JavaScript</li>
+              <li class="cursor-default rounded-full bg-tide-light px-4 py-2 font-medium text-tide-dark transition hover:bg-tide hover:text-white">Tailwind CSS</li>
+              <li class="cursor-default rounded-full bg-tide-light px-4 py-2 font-medium text-tide-dark transition hover:bg-tide hover:text-white">React</li>
+              <li class="cursor-default rounded-full bg-tide-light px-4 py-2 font-medium text-tide-dark transition hover:bg-tide hover:text-white">Git</li>
+              <li class="cursor-default rounded-full bg-tide-light px-4 py-2 font-medium text-tide-dark transition hover:bg-tide hover:text-white">Figma</li>
+              <li class="cursor-default rounded-full bg-tide-light px-4 py-2 font-medium text-tide-dark transition hover:bg-tide hover:text-white">SQL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  4. PROJECTS SECTION  -->
+    <section id="proyek" class="scroll-mt-16 bg-mist py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">Proyek</h2>
+        <p class="mt-3 max-w-xl text-lg text-ink/70">Tiga proyek yang saya kerjakan selama belajar.</p>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+
+          <!-- Kartu proyek 1 -->
+          <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex h-44 items-center justify-center bg-gradient-to-br from-tide to-tide-dark font-display text-2xl font-bold text-white" role="img" aria-label="Placeholder gambar proyek Inventaris UMKM">
+              Gambar proyek
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-xl font-semibold">Inventaris UMKM</h3>
+              <p class="mt-2 flex-1 text-ink/70">
+                Aplikasi web sederhana untuk mencatat stok barang dan transaksi usaha kecil.
+              </p>
+              <a href="#"
+                 class="mt-6 inline-block rounded-lg bg-ink px-5 py-2.5 text-center font-bold text-white transition
+                        hover:bg-tide active:scale-95
+                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2">
+                Lihat Detail
+              </a>
+            </div>
+          </article>
+
+          <!-- Kartu proyek 2 -->
+          <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex h-44 items-center justify-center bg-gradient-to-br from-ink-soft to-ink font-display text-2xl font-bold text-white" role="img" aria-label="Placeholder gambar proyek Toko Online">
+              Gambar proyek
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-xl font-semibold">Landing Page Toko Online</h3>
+              <p class="mt-2 flex-1 text-ink/70">
+                Halaman toko online yang responsif, lengkap dengan katalog produk dan tombol pesan.
+              </p>
+              <a href="#"
+                 class="mt-6 inline-block rounded-lg bg-ink px-5 py-2.5 text-center font-bold text-white transition
+                        hover:bg-tide active:scale-95
+                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2">
+                Lihat Detail
+              </a>
+            </div>
+          </article>
+
+          <!-- Kartu proyek 3 -->
+          <article class="flex flex-col overflow-hidden rounded-xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="flex h-44 items-center justify-center bg-gradient-to-br from-sun to-sun-dark font-display text-2xl font-bold text-ink" role="img" aria-label="Placeholder gambar proyek Dashboard Penjualan">
+              Gambar proyek
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-xl font-semibold">Dashboard Penjualan</h3>
+              <p class="mt-2 flex-1 text-ink/70">
+                Dashboard yang menampilkan ringkasan penjualan harian dan bulanan dalam grafik.
+              </p>
+              <a href="#"
+                 class="mt-6 inline-block rounded-lg bg-ink px-5 py-2.5 text-center font-bold text-white transition
+                        hover:bg-tide active:scale-95
+                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tide focus-visible:ring-offset-2">
+                Lihat Detail
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="kontak" class="scroll-mt-16 bg-ink text-white">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+
+      <!-- Kolom 1: info kontak -->
+      <div>
+        <h3 class="font-display text-xl font-semibold">Kontak</h3>
+        <ul class="mt-4 space-y-2 text-white/70">
+          <li>Email: rakasusilo86@email.com</li>
+          <li>Telepon: 0812-3456-7890</li>
+          <li>Klaten, Indonesia</li>
+        </ul>
+      </div>
+
+      <!-- Kolom 2: link navigasi -->
+      <div>
+        <h3 class="font-display text-xl font-semibold">Navigasi</h3>
+        <ul class="mt-4 space-y-2">
+          <li><a href="#home"    class="rounded text-white/70 transition hover:text-sun focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun active:text-sun-dark">Home</a></li>
+          <li><a href="#tentang" class="rounded text-white/70 transition hover:text-sun focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun active:text-sun-dark">Tentang</a></li>
+          <li><a href="#proyek"  class="rounded text-white/70 transition hover:text-sun focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun active:text-sun-dark">Proyek</a></li>
+          <li><a href="#kontak"  class="rounded text-white/70 transition hover:text-sun focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun active:text-sun-dark">Kontak</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl font-semibold">Media sosial</h3>
+        <ul class="mt-4 flex gap-3">
+          <li>
+            <a href="https://github.com/rakaaa66" aria-label="GitHub"
+               class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-sm font-bold transition
+                      hover:border-sun hover:bg-sun hover:text-ink active:scale-90
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-ink">GH</a>
+          </li>
+          <li>
+            <a href="#" aria-label="LinkedIn"
+               class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-sm font-bold transition
+                      hover:border-sun hover:bg-sun hover:text-ink active:scale-90
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-ink">IN</a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/rakaaa.ds?stkn=NGtldmsyM3kzb2Iz" aria-label="Instagram"
+               class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-sm font-bold transition
+                      hover:border-sun hover:bg-sun hover:text-ink active:scale-90
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-ink">IG</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-5 text-center text-sm text-white/50">
+      &copy; <span id="year">2026</span> Raka. Dibuat dengan Tailwind CSS.
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    function setMenu(open) {
+      menu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    }
+
+    btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => setMenu(false)));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

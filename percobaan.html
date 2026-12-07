@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page - Tailwind CSS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#2563eb',
+            'secondary': '#1e40af',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+<!-- Navbar -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      
+      <!-- Logo -->
+      <a href="#" class="text-2xl font-bold text-primary">
+        WebKu
+      </a>
+
+      <!-- Menu Desktop -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" class="text-gray-600 hover:text-primary transition">Home</a>
+        <a href="#features" class="text-gray-600 hover:text-primary transition">Fitur</a>
+        <a href="#testimonial" class="text-gray-600 hover:text-primary transition">Testimoni</a>
+        <a href="#contact" class="text-gray-600 hover:text-primary transition">Kontak</a>
+        <a href="#" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+          Daftar
+        </a>
+      </div>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button id="menu-toggle" class="md:hidden text-gray-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4">
+      <a href="#home" class="block py-2 text-gray-600 hover:text-primary">Home</a>
+      <a href="#features" class="block py-2 text-gray-600 hover:text-primary">Fitur</a>
+      <a href="#testimonial" class="block py-2 text-gray-600 hover:text-primary">Testimoni</a>
+      <a href="#contact" class="block py-2 text-gray-600 hover:text-primary">Kontak</a>
+      <a href="#" class="block mt-2 bg-primary text-white px-4 py-2 rounded-lg text-center hover:bg-secondary">
+        Daftar
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="bg-gradient-to-br from-blue-600 to-purple-700 text-white">
+  <div class="container mx-auto px-4 py-20 md:py-32">
+    <div class="flex flex-col md:flex-row items-center gap-12">
+      
+      <!-- Teks Hero -->
+      <div class="flex-1 text-center md:text-left">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+          Bangun Website <span class="text-yellow-300">Impianmu</span>
+        </h1>
+        <p class="text-lg md:text-xl text-blue-100 mb-8 max-w-lg">
+          Platform terbaik untuk belajar web development dari dasar hingga mahir. 
+          Mulai perjalananmu sekarang!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <a href="#" class="bg-yellow-400 text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-300 transition">
+            Mulai Belajar
+          </a>
+          <a href="#" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-700 transition">
+            Lihat Demo
+          </a>
+        </div>
+      </div>
+
+      <!-- Gambar Hero (placeholder) -->
+      <div class="flex-1 flex justify-center">
+        <div class="w-72 h-72 md:w-96 md:h-96 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
+          <span class="text-6xl">💻</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-16 md:py-24">
+  <div class="container mx-auto px-4">
+    
+    <!-- Header Section -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        Fitur Unggulan
+      </h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">
+        Semua yang kamu butuhkan untuk menjadi web developer profesional tersedia di sini.
+      </p>
+    </div>
+
+    <!-- Grid Fitur -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Card 1 -->
+      <div class="bg-white rounded-xl shadow-md p-8 hover:shadow-xl transition duration-300 group">
+        <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition">
+          📚
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Materi Terstruktur</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Kurikulum yang disusun dari dasar hingga mahir, mudah dipahami oleh pemula sekalipun.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-xl shadow-md p-8 hover:shadow-xl transition duration-300 group">
+        <div class="w-14 h-14 bg-green-100 text-green-600 rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-green-600 group-hover:text-white transition">
+          💡
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Praktik Langsung</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Setiap materi dilengkapi proyek praktik agar kamu langsung bisa mengaplikasikan ilmu.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-xl shadow-md p-8 hover:shadow-xl transition duration-300 group">
+        <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition">
+          🏆
+        </div>
+        <h3 class="text-xl font-semibold mb-3">Sertifikat</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Dapatkan sertifikat digital setelah menyelesaikan setiap modul pembelajaran.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial Section -->
+<section id="testimonial" class="bg-gray-100 py-16 md:py-24">
+  <div class="container mx-auto px-4">
+    
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        Apa Kata Mereka?
+      </h2>
+      <p class="text-gray-600">Testimoni dari para alumni yang telah bergabung.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Testimonial 1 -->
+      <div class="bg-white rounded-xl p-8 shadow-md">
+        <div class="flex items-center gap-1 text-yellow-400 mb-4">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+        </div>
+        <p class="text-gray-600 mb-6 italic leading-relaxed">
+          "Materinya sangat mudah dipahami dan langsung bisa dipraktikkan. Saya berhasil membuat website pertama saya dalam 2 minggu!"
+        </p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-blue-200 rounded-full flex items-center justify-center font-bold text-blue-700">A</div>
+          <div>
+            <p class="font-semibold">Andi Pratama</p>
+            <p class="text-sm text-gray-500">Mahasiswa SI</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="bg-white rounded-xl p-8 shadow-md">
+        <div class="flex items-center gap-1 text-yellow-400 mb-4">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+        </div>
+        <p class="text-gray-600 mb-6 italic leading-relaxed">
+          "Penjelasan tentang Tailwind CSS sangat detail. Sekarang saya lebih memilih Tailwind dibandingkan menulis CSS manual."
+        </p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-green-200 rounded-full flex items-center justify-center font-bold text-green-700">B</div>
+          <div>
+            <p class="font-semibold">Bunga Lestari</p>
+            <p class="text-sm text-gray-500">Mahasiswa TI</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="bg-white rounded-xl p-8 shadow-md">
+        <div class="flex items-center gap-1 text-yellow-400 mb-4">
+          <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9734;</span>
+        </div>
+        <p class="text-gray-600 mb-6 italic leading-relaxed">
+          "Project-based learning-nya keren! Portofolio saya bertambah banyak setelah mengikuti kursus ini."
+        </p>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-purple-200 rounded-full flex items-center justify-center font-bold text-purple-700">C</div>
+          <div>
+            <p class="font-semibold">Candra Wijaya</p>
+            <p class="text-sm text-gray-500">Mahasiswa SI</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Script toggle menu mobile -->
+<script>
+  document.getElementById('menu-toggle').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+</script>
+</body>
+</html>
